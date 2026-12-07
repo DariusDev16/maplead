@@ -99,7 +99,15 @@ jobs:
             `APPIMAGE_EXTRACT_AND_RUN=1` — it unpacks itself into `~/.maplead-runtime/`
             and runs from there.
 
-            Windows: this release has no new `.exe`; keep using 1.2.0 for now.
+            **Windows 10/11 x64**
+
+            ```powershell
+            .\MAPLEAD-*-windows-x64.exe              # desktop app
+            .\MAPLEAD-*-windows-x64.exe --cli --demo # terminal wizard
+            ```
+
+            Portable, no admin, no install. Unsigned, so SmartScreen may ask for
+            *More info → Run anyway*. Bulk send and Turbo mode stay Linux-only.
 
             > Automated WhatsApp messages go against WhatsApp's terms of service. The
             > pauses lower the risk of the number being restricted; they do not remove it.

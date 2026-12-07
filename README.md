@@ -52,16 +52,16 @@ cd maplead
 **Windows 10/11 x64, one .exe** — download it and double-click:
 
 ```powershell
-.\MAPLEAD-1.2.0-windows-x64.exe
+.\MAPLEAD-1.4.2-windows-x64.exe
 ```
 
 Nothing to unpack and nothing to install: the file is the whole app. It is also
 the terminal wizard, with exactly the same flags as `maplead.py`:
 
 ```powershell
-.\MAPLEAD-1.2.0-windows-x64.exe --cli            # guided wizard
-.\MAPLEAD-1.2.0-windows-x64.exe --cli --demo     # no key, no network
-.\MAPLEAD-1.2.0-windows-x64.exe --doctor         # host diagnostics
+.\MAPLEAD-1.4.2-windows-x64.exe --cli            # guided wizard
+.\MAPLEAD-1.4.2-windows-x64.exe --cli --demo     # no key, no network
+.\MAPLEAD-1.4.2-windows-x64.exe --doctor         # host diagnostics
 ```
 
 SmartScreen may warn on first launch because the build is unsigned:
@@ -222,7 +222,7 @@ More detail in **[docs/GUIDE.md](docs/GUIDE.md)** (user guide) and
 
 ## Status
 
-Linux (AppImage) and Windows 10/11 x64 (portable ZIP) are packaged and tested in CI.
+Linux (AppImage) and Windows 10/11 x64 (portable `.exe`) are packaged and tested in CI.
 The terminal wizard runs anywhere Python 3.9+ does. macOS packaging is on the roadmap.
 
 ## Legal

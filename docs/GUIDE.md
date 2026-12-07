@@ -46,15 +46,15 @@ and the cache refreshes itself when the AppImage is rebuilt.
 
 ### Windows 10/11 x64
 
-Download `MAPLEAD-1.2.0-windows-x64.exe` and double-click it. That is the whole
+Download `MAPLEAD-1.4.2-windows-x64.exe` and double-click it. That is the whole
 app: one portable file, nothing to unpack, nothing to install, no admin rights.
 
 The same file is the terminal wizard — run it from PowerShell or cmd:
 
 ```powershell
-.\MAPLEAD-1.2.0-windows-x64.exe --cli             # guided wizard
-.\MAPLEAD-1.2.0-windows-x64.exe --cli --demo      # no key, no network
-.\MAPLEAD-1.2.0-windows-x64.exe --doctor          # host diagnostics
+.\MAPLEAD-1.4.2-windows-x64.exe --cli             # guided wizard
+.\MAPLEAD-1.4.2-windows-x64.exe --cli --demo      # no key, no network
+.\MAPLEAD-1.4.2-windows-x64.exe --doctor          # host diagnostics
 ```
 
 Any flag the window does not know (`--demo`, `--doctor`, `-k`, …) goes straight to
@@ -284,7 +284,7 @@ Without Python, the packaged builds carry the same wizard:
 
 ```bash
 ./MAPLEAD-1.4.2-x86_64.AppImage --cli --demo          # Linux: the AppImage is both
-.\MAPLEAD-1.2.0-windows-x64.exe --cli --demo          # Windows: same trick, one .exe
+.\MAPLEAD-1.4.2-windows-x64.exe --cli --demo          # Windows: same trick, one .exe
 ```
 
 Guided mode shows long lists side by side, sized to your terminal, so the 65
