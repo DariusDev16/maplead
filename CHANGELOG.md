@@ -7,7 +7,11 @@ All notable changes to MAPLEAD. Format follows [Keep a Changelog](https://keepac
 ### Added
 - **Windows 10/11 x64 build for 1.4.2** - `MAPLEAD-1.4.2-windows-x64.exe`
   is attached to the v1.4.2 release: the same desktop app and terminal wizard
-  as the source tree (Bulk send and Turbo mode remain Linux-only there).
+  as the source tree, with **QtWebEngine** bundled, so **Bulk send** and
+  **Turbo mode** run WhatsApp Web inside the app on Windows just like on Linux.
+- The Windows build script now checks QtWebEngine in the frozen `.exe`
+  (import plus a real page render), so a build without the WhatsApp engine can
+  no longer ship.
 
 ## [1.4.2] — 2026-11-16
 

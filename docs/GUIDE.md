@@ -61,6 +61,10 @@ Any flag the window does not know (`--demo`, `--doctor`, `-k`, …) goes straigh
 the wizard, so `--cli` is optional there. Keep the `.exe` wherever you like — a
 folder, a USB stick, the Desktop.
 
+Everything the Linux app does works here too: the leads panel, **Bulk send**
+and **Turbo mode** open WhatsApp Web inside the window (QtWebEngine is bundled
+in the `.exe`), so there is no reduced Windows build.
+
 > **SmartScreen:** the build is not code-signed, so the first launch may say
 > "Windows protected your PC". Choose **More info → Run anyway**.
 
@@ -305,7 +309,7 @@ piping into a file or another program drops the colour and the box drawing, and
 | exports | `~/Documents/maplead/` | `%USERPROFILE%\Documents\maplead\` (follows OneDrive redirection) |
 | window state / theme / last form | `~/.local/share/maplead/` | `%LOCALAPPDATA%\maplead\` |
 | unpacked AppImage (no-FUSE systems) | `~/.maplead-runtime/` | – |
-| installed app | `~/Apps/MAPLEAD-*.AppImage` | `%LOCALAPPDATA%\Programs\MAPLEAD\` |
+| installed app | `~/Apps/MAPLEAD-*.AppImage` | – (portable `.exe`, no install) |
 
 Nothing is written inside the project folder or the AppImage.
 

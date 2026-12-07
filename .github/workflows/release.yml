@@ -107,7 +107,8 @@ jobs:
             ```
 
             Portable, no admin, no install. Unsigned, so SmartScreen may ask for
-            *More info → Run anyway*. Bulk send and Turbo mode stay Linux-only.
+            *More info → Run anyway*. Full feature parity: QtWebEngine is bundled,
+            so Bulk send and Turbo mode work on Windows too.
 
             > Automated WhatsApp messages go against WhatsApp's terms of service. The
             > pauses lower the risk of the number being restricted; they do not remove it.

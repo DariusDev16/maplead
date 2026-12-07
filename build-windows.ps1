@@ -9,7 +9,7 @@
         powershell -ExecutionPolicy Bypass -File .\build-windows.ps1
 
     What it does, in order:
-      1. creates/updates .venv-win (PySide6-Essentials + PyInstaller);
+      1. creates/updates .venv-win (PySide6 with QtWebEngine, PyInstaller);
       2. renders the PNG icons and the multi-size maplead.ico from the SVG;
       3. runs PyInstaller with packaging/maplead-win.spec -> dist\MAPLEAD.exe,
          one file that is both the desktop app and the terminal wizard;
@@ -100,6 +100,14 @@ if ($LASTEXITCODE -ne 0) {
     Invoke-Python @("-m", "pip", "install", "--quiet", "--upgrade", "pip")
     Invoke-Python @("-m", "pip", "install", "--quiet", "PySide6-Essentials>=6.8", "pyinstaller")
 }
+
+# Bulk send and Turbo mode run WhatsApp Web inside the app, which needs the
+# Addons package (QtWebEngine). Essentials alone would build a crippled .exe.
+& $Py -c "import importlib.util as u, sys; sys.exit(0 if u.find_spec('PySide6.QtWebEngineCore') and u.find_spec('PySide6.QtWebEngineWidgets') else 1)"
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "    installing PySide6 with QtWebEngine (bulk send + Turbo)"
+    Invoke-Python @("-m", "pip", "install", "--quiet", "PySide6>=6.8")
+}
 $qt = & $Py -c "from PySide6 import QtCore; print(QtCore.__version__)"
 Write-Host "    python $(& $Py -c 'import sys; print(sys.version.split()[0])')  |  PySide6 $qt"
 
@@ -162,7 +170,17 @@ else {
     $proc = Start-Process -FilePath $Dist -ArgumentList "--selftest" `
         -WorkingDirectory (Join-Path $Root "dist") -Wait -PassThru
     if ($proc.ExitCode -ne 0) { throw "the frozen desktop app failed (exit $($proc.ExitCode))" }
-    Write-Host "    ok"
+
+    # The frozen window must carry QtWebEngine: without it the bulk sender and
+    # Turbo mode would be dead on Windows while they work on Linux.
+    $selftestLog = Join-Path $env:TEMP "maplead-selftest.log"
+    $trace = if (Test-Path -LiteralPath $selftestLog) {
+        Get-Content -LiteralPath $selftestLog -Raw
+    } else { "" }
+    if ($trace -notmatch 'webengine\s*:\s*True' -or $trace -notmatch 'web render\s*:\s*True') {
+        throw "the frozen build cannot run QtWebEngine - bulk send and Turbo mode would not work"
+    }
+    Write-Host "    ok (QtWebEngine bundled)"
 }
 Remove-Item Env:\QT_QPA_PLATFORM -ErrorAction SilentlyContinue
 

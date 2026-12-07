@@ -67,6 +67,9 @@ the terminal wizard, with exactly the same flags as `maplead.py`:
 SmartScreen may warn on first launch because the build is unsigned:
 *More info → Run anyway*.
 
+Bulk send and Turbo mode work on Windows too: WhatsApp Web runs inside the
+app, exactly as on Linux.
+
 Building it yourself:
 
 ```powershell
@@ -116,7 +119,7 @@ folder — `~/Documents/maplead/` on Linux,
 
 ![harvest report](docs/screenshots/terminal-report.png)
 
-## 5 · Message leads in bulk (Linux)
+## 5 · Message leads in bulk
 
 Open the **Leads panel**, pick a filter (e.g. *No website*) and press **Bulk send**:
 
@@ -133,7 +136,7 @@ Details and the safety settings: [docs/GUIDE.md › Bulk WhatsApp](docs/GUIDE.md
   <a href="docs/screenshots/bulk-sender.png"><img src="docs/screenshots/bulk-sender.png" width="26%" alt="bulk send: progress and activity log"></a>
 </p>
 
-## 6 · Turbo mode (Linux)
+## 6 · Turbo mode
 
 **Turbo mode** (under *Run search*, or `Ctrl+T`) does the search and the bulk
 send by itself, for a whole list of cities and business types:

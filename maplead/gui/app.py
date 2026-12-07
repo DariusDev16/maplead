@@ -255,17 +255,53 @@ def _apply_cli_prefill(window, args) -> None:
 # headless self test  (used by the build script and by CI)
 # --------------------------------------------------------------------------- #
 
+def _selftest_webengine() -> bool:
+    """Load a tiny page in QtWebEngine - proves the Chromium helper shipped.
+
+    Importing the module is not enough: bulk send and Turbo mode need the
+    bundled QtWebEngineProcess.exe and its resources to actually render.
+    """
+    try:
+        from PySide6.QtCore import QEvent, QEventLoop, QTimer
+        from PySide6.QtWebEngineWidgets import QWebEngineView
+    except ImportError:
+        return False
+
+    view = QWebEngineView()
+    loop = QEventLoop()
+    state = {"ok": False}
+
+    def done(ok: bool) -> None:
+        state["ok"] = bool(ok)
+        loop.quit()
+
+    view.loadFinished.connect(done)
+    view.setHtml("<html><body><p>maplead</p></body></html>")
+    QTimer.singleShot(45000, loop.quit)          # a broken helper never calls back
+    loop.exec()
+    # tear the Chromium view down before the app exits: a page still alive at
+    # interpreter shutdown crashes QtWebEngine (0xC0000005)
+    view.deleteLater()
+    QApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+    QApplication.processEvents()
+    return state["ok"]
+
+
 def selftest(window) -> int:
     """Build-check the window, then run one offline search end to end."""
     import tempfile
 
     from .worker import HarvestWorker
+    from .bulk_sender import webengine_available
 
     print(f"[selftest] window: {window.windowTitle()}")
     print(f"[selftest] keys file   : {paths.user_env_file()}")
     print(f"[selftest] export dir  : {paths.default_export_dir()}")
     print(f"[selftest] theme       : {window.p.name}")
     print(f"[selftest] providers   : {', '.join(PROVIDERS)}")
+    available = webengine_available()
+    print(f"[selftest] webengine   : {available}")
+    print(f"[selftest] web render  : {_selftest_webengine() if available else False}")
 
     # -- fill the form like a user would -------------------------------- #
     window.provider_combo.setValueByPredicate(lambda p: p == "demo")
